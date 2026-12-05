@@ -31,7 +31,7 @@ Il faut Node 22 ou plus récent.
 
 ```sh
 # 1. Télécharger PocketBase (une seule fois)
-cd server && ./scripts/get-pocketbase.sh && cd ..
+cd server && sh scripts/get-pocketbase.sh && cd ..
 
 # 2. Construire la PWA et la copier dans server/pb_public
 cd web && npm install && npm run deploy:local && cd ..
