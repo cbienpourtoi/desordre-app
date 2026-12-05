@@ -1,0 +1,21 @@
+# PocketBase
+server/pocketbase
+server/pb_data/
+server/pb_public/
+
+# Node
+node_modules/
+web/build/
+web/.svelte-kit/
+worker/.env
+
+# Secrets
+.env
+deploy/.env
+
+# Divers
+.DS_Store
+*.log
+
+# Icônes générées au build (web/scripts/make-icons.mjs)
+web/static/*.png

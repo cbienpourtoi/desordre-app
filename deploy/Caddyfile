@@ -1,0 +1,11 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Le manifeste de la PWA doit être servi avec le bon type.
+	header /manifest.webmanifest Content-Type application/manifest+json
+
+	# Le service worker ne doit jamais être mis en cache par le navigateur.
+	header /sw.js Cache-Control "no-cache"
+
+	reverse_proxy app:8090
+}

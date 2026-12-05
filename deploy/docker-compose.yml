@@ -1,0 +1,35 @@
+# Déploiement sur une seule machine : l'appli + Caddy (HTTPS automatique).
+# Usage (depuis le dossier deploy/) :
+#   cp .env.example .env   # puis remplir
+#   docker compose up -d --build
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file: .env
+    volumes:
+      - pb_data:/app/pb_data
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Le worker (notifications push + bot Discord) arrivera avec les rappels du lot P1.
+
+volumes:
+  pb_data:
+  caddy_data:
+  caddy_config:
